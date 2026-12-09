@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Day Spa</title>
+<meta name="claude:search" content="A complete one-page website for a day spa offering massage, facials, body scrubs, head spa and lash extensions. Visitors browse a tabbed treatment menu with a member-price toggle, estimate membership savings, pick a gift card amount and send an appointment request. Soft spring palette of deep eucalyptus green, lavender purple and light pink with an illustrated scene of spa stones, lavender and a flowering branch.">
+<meta name="description" content="Spring Day Spa: massage, facials, body scrubs, head spa and lash extensions. Member pricing on every service. Call 215-350-8438 to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and warm: a calm spa that feels like the first warm day of spring
+   IDEA a printed spa treatment card, pressed blossom on heavy paper, menu set like a fine restaurant list
+   PICTURE layered scene: stacked river stones in still water under a blossoming branch and a low spring sun
+   COLOUR white ground, deep eucalyptus fields, lavender purple #7d5ba6 and light pink #fbe4e8 support, blossom pink and sun yolk accents
+   TYPE Gloock display + Figtree text
+   LAYOUT title and booking actions across the top, scene as a wide band beneath; phone stacks title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1f1b);--ink:light-dark(#17302a,#eef3ef);--soft:light-dark(#5a6f69,#a9bbb5);--leaf:light-dark(#1d4a40,#7cc3ae);--deep:light-dark(#1d4a40,#132b25);--onDeep:#f4f8f6;--pink:light-dark(#f3c6cc,#e7a9b2);--blush:light-dark(#fbe4e8,#2b2130);--lav:light-dark(#7d5ba6,#c3a6e6);--plum:#5e4380;--sun:#f0b43c;--line:light-dark(#dfe7e4,#2a403a);--card:light-dark(#ffffff,#152a25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--leaf);cursor:pointer;background:var(--leaf);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--leaf)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:22px Gloock,serif;text-decoration:none;color:var(--leaf)}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--leaf)}
+.nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<div style="background:#1d4a40;color:#f4f8f6;text-align:center;padding:9px 16px;font-size:15px;font-weight:500">Holiday gift cards in any amount. <a href="#gift" style="color:#f3c6cc;font-weight:700">Give one</a></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Spring Day Spa home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="var(--pink)"><circle cx="15" cy="8" r="6"/><circle cx="22" cy="13" r="6"/><circle cx="19.5" cy="21" r="6"/><circle cx="10.5" cy="21" r="6"/><circle cx="8" cy="13" r="6"/></g><circle cx="15" cy="15" r="3.4" fill="var(--sun)"/></svg>Spring Day Spa</a>
+  <nav class="links" aria-label="Sections"><a href="#menu">Menu</a><a href="#member">Membership</a><a href="#gift">Gift cards</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#book">Book now</a>
+</div></header>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,6.4vw,80px);color:var(--leaf)}
+.hero .lede{font-size:19px;color:var(--soft);max-width:36ch;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{padding:6px 14px;border-radius:999px;background:var(--blush);color:light-dark(#3d2a55,#eadcf5);font-weight:500;font-size:15px}
+.scene{display:block;width:100%;height:clamp(240px,34vw,420px);margin-top:36px;border-radius:28px 28px 0 0}
+.petal{animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(-90px,380px) rotate(260deg)}}
+@media(max-width:720px){.hero .top{grid-template-columns:1fr;gap:10px}.scene{border-radius:20px 20px 0 0}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Your day to feel renewed</h1>
+    </div>
+    <div>
+      <p class="lede">Massage, facials, body scrubs, head spa and lash extensions, with member pricing on every visit.</p>
+      <div class="acts"><a class="btn" href="#book">Request an appointment</a><a class="btn ghost" href="tel:+12153508438">Call <span class="nw">215-350-8438</span></a></div>
+    </div>
+  </div>
+  <div class="chips" aria-label="Treatments"><span>Swedish &amp; deep tissue</span><span>Hot stone</span><span>Oxygen &amp; collagen facials</span><span>Body scrubs</span><span>Head spa</span><span>Lash extensions</span></div>
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of smooth spa stones stacked in still water beneath a blossoming branch at sunrise">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8dcf4"/><stop offset=".55" stop-color="#fbe4e8"/><stop offset="1" stop-color="#fff4e2"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a78"/><stop offset="1" stop-color="#1d4a40"/></linearGradient>
+      <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa39c"/><stop offset="1" stop-color="#4d625b"/></linearGradient>
+      <g id="fl"><g fill="#f3c6cc"><circle cx="0" cy="-7" r="6"/><circle cx="6.6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6.6" cy="-2" r="6"/></g><circle r="2.6" fill="#f0b43c"/></g>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="860" cy="250" r="120" fill="#f8cf7c" opacity=".55"/>
+    <circle cx="860" cy="250" r="78" fill="#f0b43c" opacity=".7"/>
+    <path d="M0 250 C200 205 360 232 520 215 C700 196 900 236 1200 205 V300 H0Z" fill="#cfe0d6"/>
+    <path d="M0 272 C240 245 430 268 640 250 C840 233 1010 262 1200 244 V310 H0Z" fill="#a9c9b9"/>
+    <rect y="288" width="1200" height="132" fill="url(#wat)"/>
+    <g stroke="#ffffff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round" id="rip"></g>
+    <g id="stones">
+      <ellipse cx="600" cy="352" rx="170" ry="18" fill="#123129" opacity=".45"/>
+      <ellipse cx="600" cy="320" rx="150" ry="40" fill="url(#st)"/><path d="M462 310 C520 290 690 288 742 308" stroke="#c4d2cd" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+      <ellipse cx="596" cy="262" rx="112" ry="33" fill="url(#st)"/><path d="M494 254 C540 236 650 236 694 252" stroke="#c4d2cd" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+      <ellipse cx="604" cy="212" rx="78" ry="25" fill="url(#st)"/><path d="M534 205 C566 192 640 192 668 203" stroke="#c4d2cd" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+      <ellipse cx="600" cy="174" rx="46" ry="17" fill="url(#st)"/><path d="M560 169 C580 160 620 160 638 168" stroke="#c4d2cd" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+      <use href="#fl" x="602" y="150" transform="scale(1)"/>
+    </g>
+    <path d="M1200 30 C1080 50 980 40 880 92 C800 132 740 120 690 150" stroke="#5b3b31" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M985 52 C950 20 910 18 880 14" stroke="#5b3b31" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M880 92 C860 60 830 54 800 58" stroke="#5b3b31" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="lavender"></g>
+    <g id="blooms"></g>
+    <g id="petals"></g>
+    <path d="M0 0 C40 70 30 150 90 230" stroke="#4d7a66" stroke-width="5" fill="none"/>
+    <g fill="#5f9a7f" id="leaves"></g>
+  </svg>
+</div></section>
+
+<style>
+.story{background:var(--deep);color:var(--onDeep)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:start}
+.story h2{color:#f3c6cc}
+.story p{color:#d9e6e1;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:10px}
+.facts div{border-top:1px solid #3e6c60;padding-top:12px}
+.facts b{display:block;font:30px Gloock,serif;color:#fff}
+@media(max-width:720px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="story"><div class="wrap">
+  <h2>A quiet hour that is all yours</h2>
+  <div>
+    <p>Spring Day Spa was made for the moment you finally slow down. Our therapists and estheticians take time to ask how you feel, then tailor every massage, facial and scrub to what your body needs today.</p>
+    <p>Come for a single treatment or make it a ritual. Members save on every service, every visit.</p>
+    <div class="facts">
+      <div><b>6</b>treatment families</div>
+      <div><b>9</b>body scrub scents</div>
+      <div><b class="nw">Up to $30</b>off as a member</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.menuhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{appearance:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0003}
+.tog input:checked{background:var(--leaf)}
+.tog input:checked::after{transform:translateX(22px)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow h3{font-size:21px}
+.mrow .d{color:var(--soft);font-size:15px;grid-column:1}
+.price{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;grid-row:1/3;grid-column:2;align-self:center}
+.price small{display:block;font-weight:500;color:var(--soft);font-size:13.5px}
+.price s{color:var(--soft);font-weight:500;margin-right:6px}
+.price .mem{color:var(--lav)}
+.side h3{font-size:28px;margin-bottom:10px;color:var(--leaf)}
+.side p{color:var(--soft)}
+.scents{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.scents span{padding:5px 12px;border-radius:99px;background:var(--blush);font-size:14.5px}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="menu"><div class="wrap">
+  <div class="menuhead">
+    <h2>Our menu</h2>
+    <label class="tog"><input type="checkbox" id="memToggle"> Show member prices</label>
+  </div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Service categories"></div>
+  <div class="mgrid" style="margin-top:14px">
+    <div class="card" id="list" role="tabpanel" aria-live="polite"></div>
+    <aside class="card side" id="side"></aside>
+  </div>
+</div></section>
+
+<style>
+.member{background:var(--blush)}
+.member .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.member .lead{font-size:18px;color:var(--soft)}
+.calc label{display:block;font-weight:600;margin:0 0 6px}
+.calc select{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:18px}
+.calc input[type=range]{width:100%;accent-color:var(--leaf);height:32px}
+.out{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.out b{font:clamp(44px,6vw,64px) Gloock,serif;color:var(--lav);line-height:1}
+.out span{color:var(--soft)}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7d5ba6,#e7a9c0);transition:width .3s}
+@media(max-width:820px){.member .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band member" id="member"><div class="wrap">
+  <div>
+    <h2>Become a member</h2>
+    <p class="lead" style="margin-top:14px">Members pay less on every service: $15 to $30 off massages and facials, and $10 off body scrubs. Join by calling <a class="nw" href="tel:+12153508438">215-350-8438</a> or just ask at your next visit.</p>
+    <a class="btn" href="tel:+12153508438">Call to join</a>
+  </div>
+  <div class="card calc">
+    <label for="cSvc">Your favourite treatment</label>
+    <select id="cSvc"></select>
+    <label for="cN">Visits a month: <span id="cNv">2</span></label>
+    <input type="range" id="cN" min="1" max="4" value="2">
+    <div class="out"><b id="cOut">$360</b><span>saved in a year as a member</span></div>
+    <div class="bar" aria-hidden="true"><i id="cBar"></i></div>
+    <p class="note" style="margin-top:10px" id="cNote"></p>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px}
+.step svg{width:64px;height:64px;display:block;margin-bottom:12px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{color:var(--soft)}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><rect x="21" y="14" width="22" height="36" rx="5" fill="var(--leaf)"/><rect x="25" y="19" width="14" height="22" rx="2" fill="#f3c6cc"/><circle cx="32" cy="45" r="2" fill="#fff"/></svg><h3>Call or request</h3><p>Pick a service and a preferred time. We confirm by phone.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><ellipse cx="32" cy="44" rx="18" ry="6" fill="var(--leaf)"/><ellipse cx="32" cy="34" rx="13" ry="5" fill="#4d7a66"/><ellipse cx="32" cy="26" rx="8" ry="4" fill="#5f9a7f"/><circle cx="32" cy="18" r="4" fill="#f0b43c"/></svg><h3>Arrive and unwind</h3><p>Come 10 minutes early to settle in and talk through what you need.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><g transform="translate(32 32) scale(1.9)"><g fill="#f3c6cc"><circle cx="0" cy="-7" r="6"/><circle cx="6.6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6.6" cy="-2" r="6"/></g><circle r="2.8" fill="#f0b43c"/></g></svg><h3>Leave refreshed</h3><p>Rebook before you go. Regular care is where the real results show.</p></div>
+  </div>
+</div></section>
+
+<style>
+.gift{background:var(--plum);color:var(--onDeep)}
+.gift .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.gift p{color:#d9e6e1;font-size:18px}
+.gcard{aspect-ratio:1.6;border-radius:22px;background:linear-gradient(135deg,#f3c6cc,#f8dfe2 55%,#fbeedb);color:#1d4a40;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px #0004;position:relative;overflow:hidden;max-width:520px}
+.gcard .amt{font:clamp(48px,7vw,76px) Gloock,serif;line-height:1}
+.gcard .nm{font:24px Gloock,serif}
+.gcard svg{position:absolute;right:-30px;top:-30px;width:180px;height:180px;opacity:.9}
+.amts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.amts button{min-height:44px;min-width:72px;border-radius:99px;border:1.5px solid #b39bd0;background:transparent;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}
+.amts button[aria-pressed=true]{background:#f3c6cc;color:#1d4a40;border-color:#f3c6cc}
+.gift .btn{background:#f3c6cc;border-color:#f3c6cc;color:#1d4a40}
+@media(max-width:820px){.gift .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band gift" id="gift"><div class="wrap">
+  <div>
+    <h2 style="color:#f3c6cc">Give the gift of relaxation</h2>
+    <p style="margin-top:14px">Gift cards in any amount, for birthdays, holidays and thank-yous. Pick an amount and call us to order.</p>
+    <div class="amts" id="amts"></div>
+    <a class="btn" href="tel:+12153508438">Order a gift card: <span class="nw">215-350-8438</span></a>
+  </div>
+  <div class="gcard" aria-live="polite">
+    <svg viewBox="-40 -40 80 80" aria-hidden="true"><g transform="scale(2.6)"><g fill="#ffffff" opacity=".7"><circle cx="0" cy="-7" r="6"/><circle cx="6.6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6.6" cy="-2" r="6"/></g><circle r="2.6" fill="#f0b43c"/></g></svg>
+    <div class="nm">Spring Day Spa</div>
+    <div><div class="amt" id="gAmt">$100</div><div id="gIdea" style="font-weight:600"></div></div>
+  </div>
+</div></section>
+
+<style>
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.info dt{font-weight:700;margin-top:18px}
+.info dd{margin:4px 0 0;color:var(--soft)}
+.info .big{font:30px Gloock,serif;color:var(--leaf);text-decoration:none}
+form label{display:block;font-weight:600;margin:14px 0 6px}
+form input,form select,form textarea{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+form textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.err{color:#c2364a;font-size:14px;min-height:1.2em;margin-top:8px}
+.done{display:none;background:var(--blush);border-radius:16px;padding:18px;margin-top:16px}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;font:15px/1.5 Figtree,sans-serif;margin:10px 0;background:var(--bg);padding:12px;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band visit" id="visit"><div class="wrap">
+  <div class="info">
+    <h2>Visit us</h2>
+    <dl>
+      <dt>Call or text to book</dt><dd><a class="big nw" href="tel:+12153508438">215-350-8438</a></dd>
+      <dt>Address</dt><dd id="addr">Call us for directions and parking.</dd>
+      <dt>Hours</dt><dd id="hours">Open Monday to Sunday. Call for today’s hours and same-day openings.</dd>
+      <dt>Good to know</dt><dd>Please arrive 10 minutes early. Let us know about allergies, pregnancy or injuries when you book so we can tailor your treatment.</dd>
+    </dl>
+  </div>
+  <div class="card" id="book">
+    <h2 style="font-size:clamp(28px,3.4vw,38px)">Request an appointment</h2>
+    <form id="bf" novalidate>
+      <div class="two">
+        <div><label for="fName">Name</label><input id="fName" autocomplete="name" required></div>
+        <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <label for="fSvc">Service</label><select id="fSvc"></select>
+      <div class="two">
+        <div><label for="fDate">Preferred date</label><input id="fDate" type="date"></div>
+        <div><label for="fTime">Preferred time</label><select id="fTime"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+      </div>
+      <label for="fNotes">Notes</label><textarea id="fNotes" placeholder="Pressure preference, allergies, scrub scent…"></textarea>
+      <div class="err" id="fErr" role="alert"></div>
+      <button class="btn" type="submit" style="width:100%;margin-top:6px">Send request</button>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <strong>Almost done. Tap below to text your request to the spa.</strong>
+      <pre id="msg"></pre>
+      <div class="row"><a class="btn" id="sms" href="#">Text it to <span class="nw">215-350-8438</span></a><button class="btn ghost" type="button" id="copy">Copy</button></div>
+      <p class="note" style="margin-top:10px;margin-bottom:0">We confirm every request by phone. If texting doesn’t open, call <span class="nw">215-350-8438</span>.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#cfe0d9;padding:32px max(5vw,16px) 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+.mbar{display:none}
+@media(max-width:720px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.mbar .btn{padding:0 10px}}
+</style>
+<footer><div class="wrap">
+  <span style="font:22px Gloock,serif;color:#f3c6cc">Spring Day Spa</span>
+  <span>Book: <a class="nw" href="tel:+12153508438">215-350-8438</a></span>
+  <span id="yr">© Spring Day Spa</span>
+</div></footer>
+<div class="mbar"><a class="btn ghost" href="tel:+12153508438">Call</a><a class="btn" href="#book">Book</a></div>
+
+<script>
+{
+const M=[
+ {k:"massage",t:"Massage",side:{h:"Massage",p:"Choose your pressure, from long relaxing Swedish strokes to focused deep tissue work and warm basalt stones that melt tension."},items:[
+  {n:"Swedish",d:"Gentle, flowing strokes to relax the whole body",p:[[60,65,50],[90,90,75]]},
+  {n:"Deep Tissue",d:"Firm pressure for tight muscles and knots",p:[[60,70,55],[90,100,75]]},
+  {n:"Hot Stone",d:"Heated stones ease deep muscle tension",p:[[60,70,55],[90,100,75]]},
+  {n:"Japanese Back Walk / Shiatsu",d:"Traditional pressure technique",call:1}]},
+ {k:"facial",t:"Facials",side:{h:"Facials",p:"Every facial starts with a skin consultation, so the cleanse, exfoliation and mask fit your skin today."},items:[
+  {n:"Signature Facial",d:"Cleanse, exfoliate, extract, mask and massage",p:[[60,85,60]]},
+  {n:"Special Event Facial",d:"A quick glow before a big day",p:[[45,80,50]]},
+  {n:"Men’s Facial",d:"Deep clean and calm for shaving-prone skin",p:[[60,90,60]]},
+  {n:"Maternity Facial",d:"Gentle, pregnancy-safe care",p:[[60,90,60]]},
+  {n:"Deep Cleansing Facial",d:"Clears congestion and refines pores",p:[[60,90,60]]},
+  {n:"Teen Clean Sweep",d:"Balancing care for young, breakout-prone skin",p:[[60,80,50]]},
+  {n:"Hydrating Facial",d:"Moisture boost for dry or tired skin",p:[[60,80,50]]},
+  {n:"Back Acne Treatment",d:"Cleansing and clearing for the back",p:[[60,80,50]]}]},
+ {k:"premium",t:"Premium Facials",side:{h:"Premium facials",p:"Our most advanced treatments, for visible brightening, lift and long-lasting hydration."},items:[
+  {n:"C · Deep Oxygen Facial",d:"Oxygen infusion for fresh, plump skin",p:[[75,130]]},
+  {n:"B · Soothing Algae Facial",d:"Calms redness and sensitive skin",p:[[75,130]]},
+  {n:"E · Sea C Brightening Facial",d:"Vitamin C for an even, radiant tone",p:[[75,165]]},
+  {n:"D · Lift Hydrating Facial",d:"Firming hydration for a lifted look",p:[[60,165]]},
+  {n:"F · Collagen 90+ Rejuvenate Facial",d:"Our most complete anti-ageing treatment",p:[[90,185]]}]},
+ {k:"scrub",t:"Body Scrub",side:{h:"Pick your scent",p:"Full-body exfoliation that leaves skin smooth and glowing.",scents:["Pumpkin Spice","Coconut Lemon","Honey","Mango","Champagne Rose","Blueberry","Mixed Berry","Detox Sea Salt","Organic Sugar"]},items:[
+  {n:"Body Scrub",d:"Full-body exfoliation in your choice of scent",p:[[60,108,98],[90,168,158]]}]},
+ {k:"head",t:"Head Spa",side:{h:"Head spa",p:"A deep scalp cleanse, massage and treatment that feels as good as it sounds. Call us for pricing and availability."},items:[
+  {n:"Head Spa",d:"Scalp cleanse, massage and treatment",p:[[60]],call:1}]},
+ {k:"lash",t:"Lash Extensions",side:{h:"Retouch windows",p:"1-week retouch: 3 to 7 days. 2-week: 8 to 14 days. 3-week: 15 to 21 days. After 21 days, the new-set price applies."},items:[
+  {n:"Classic · 60 lashes per eye",d:"Retouch 1 wk $30 · 2 wk $50 · 3 wk $80",p:[["New set",99]]},
+  {n:"Classic · 90 lashes per eye",d:"Retouch 1 wk $50 · 2 wk $70 · 3 wk $100",p:[["New set",120]]},
+  {n:"2D Volume · 120 lashes",d:"Retouch 1 wk $70 · 2 wk $90 · 3 wk $120",p:[["New set",160]]},
+  {n:"3D Volume · 150 lashes",d:"Retouch 1 wk $90 · 2 wk $110 · 3 wk $140",p:[["New set",190]]},
+  {n:"Lash Lift",d:"Natural curl, no extensions",p:[["",105]]},
+  {n:"Bottom Lashes",d:"",p:[["",49]]},
+  {n:"Lash Removal",d:"",p:[["",30]]}]}
+];
+const $=id=>document.getElementById(id);
+let cur="massage",mem=false;
+const unit=x=>typeof x==="number"?x+" min":x;
+const priceHTML=it=>{
+  if(it.call) return `<div class="price">Call for pricing${it.p?`<small>${unit(it.p[0][0])}</small>`:""}</div>`;
+  return `<div class="price">${it.p.map(([u,f,m])=>{
+    const lab=u!==""?`<small>${unit(u)}</small>`:"";
+    if(mem&&m!=null) return `<div><s>$${f}</s><span class="mem">$${m}</span>${lab}</div>`;
+    return `<div>$${f}${lab}</div>`;}).join("")}</div>`;
+};
+const render=()=>{
+  $("tabs").innerHTML=M.map(c=>`<button role="tab" id="t-${c.k}" aria-selected="${c.k===cur}" data-k="${c.k}">${c.t}</button>`).join("");
+  const c=M.find(x=>x.k===cur);
+  $("list").innerHTML=c.items.map(it=>`<div class="mrow"><h3>${it.n}</h3>${priceHTML(it)}${it.d?`<div class="d">${it.d}</div>`:""}</div>`).join("");
+  const s=c.side;
+  const anyMem=c.items.some(it=>it.p&&it.p.some(r=>r[2]!=null));
+  $("side").innerHTML=`<h3>${s.h}</h3><p>${s.p}</p>${s.scents?`<div class="scents">${s.scents.map(x=>`<span>${x}</span>`).join("")}</div>`:""}${mem&&!anyMem?`<p class="note">Member pricing for this category: ask when you book.</p>`:""}<a class="btn" href="#book" data-svc="${c.items[0].n}">Book ${c.t.toLowerCase()}</a>`;
+};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;render();});
+$("tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=M.findIndex(x=>x.k===cur);cur=M[(i+(e.key==="ArrowRight"?1:M.length-1))%M.length].k;render();$("t-"+cur).focus();});
+$("memToggle").addEventListener("change",e=>{mem=e.target.checked;render();});
+$("side").addEventListener("click",e=>{const a=e.target.closest("[data-svc]");if(a)$("fSvc").value=a.dataset.svc;});
+render();
+
+/* membership calculator */
+const opts=[];M.forEach(c=>c.items.forEach(it=>(it.p||[]).forEach(([u,f,m])=>{if(m!=null)opts.push({l:`${it.n} · ${unit(u)}`,s:f-m,f});})));
+$("cSvc").innerHTML=opts.map((o,i)=>`<option value="${i}">${o.l} (save $${o.s})</option>`).join("");
+const calc=()=>{const o=opts[+$("cSvc").value],n=+$("cN").value,y=o.s*n*12;
+  $("cNv").textContent=n;$("cOut").textContent="$"+y.toLocaleString();
+  $("cBar").style.width=Math.min(100,y/1440*100)+"%";
+  $("cNote").textContent=`${n*12} visits a year at $${o.f-o.s} instead of $${o.f}. Ask about membership terms when you call.`;};
+$("cSvc").addEventListener("change",calc);$("cN").addEventListener("input",calc);calc();
+
+/* gift card */
+const A=[50,100,150,200];
+const idea=a=>a<65?"Lash lift or bottom lashes":a<100?"A 60-minute Swedish massage":a<150?"A body scrub or Oxygen facial":a<200?"Collagen 90+ facial":"A full spa day for two";
+let g=100;
+const gr=()=>{$("amts").innerHTML=A.map(a=>`<button type="button" aria-pressed="${a===g}" data-a="${a}">$${a}</button>`).join("");$("gAmt").textContent="$"+g;$("gIdea").textContent="Covers: "+idea(g);};
+$("amts").addEventListener("click",e=>{const b=e.target.closest("button");if(b){g=+b.dataset.a;gr();}});gr();
+
+/* booking */
+const svcs=[];M.forEach(c=>c.items.forEach(it=>svcs.push(it.n)));
+$("fSvc").innerHTML=svcs.map(s=>`<option>${s}</option>`).join("")+"<option>Not sure yet</option>";
+const d=new Date();$("fDate").min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+$("bf").addEventListener("submit",e=>{e.preventDefault();
+  const n=$("fName").value.trim(),p=$("fPhone").value.trim();
+  if(!n||p.replace(/\D/g,"").length<10){$("fErr").textContent="Please add your name and a 10-digit phone number.";return;}
+  $("fErr").textContent="";
+  let dt="";if($("fDate").value){const[y,m,dd]=$("fDate").value.split("-").map(Number);dt=new Date(y,m-1,dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+  const msg=`Hi Spring Day Spa! Appointment request:\nName: ${n}\nPhone: ${p}\nService: ${$("fSvc").value}\nWhen: ${dt||"Flexible"}, ${$("fTime").value}${$("fNotes").value.trim()?"\nNotes: "+$("fNotes").value.trim():""}`;
+  $("msg").textContent=msg;$("sms").href="sms:+12153508438?&body="+encodeURIComponent(msg);
+  $("done").classList.add("on");$("done").scrollIntoView({block:"nearest"});});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").textContent);$("copy").textContent="Copied";}catch(_){$("copy").textContent="Select and copy above";}});
+$("yr").textContent="© "+new Date().getFullYear()+" Spring Day Spa";
+
+/* scene detail */
+{let q=5;const rq=()=>(q=q*16807%2147483647)/2147483647;const L=[];
+const stalk=(x,base,hgt)=>{const lean=(rq()-.5)*24;L.push(`<path d="M${x} ${base} q${lean/2} ${-hgt/2} ${lean} ${-hgt}" stroke="#6f8f6a" stroke-width="2.2" fill="none"/>`);for(let i=0;i<7;i++){const t=.55+i*.065,yy=base-hgt*t,xx=x+lean*t*t;L.push(`<ellipse cx="${(xx-3).toFixed(1)}" cy="${yy.toFixed(1)}" rx="3.6" ry="6" fill="${i%2?'#7d5ba6':'#9b7bc4'}" transform="rotate(-20 ${(xx-3).toFixed(1)} ${yy.toFixed(1)})"/><ellipse cx="${(xx+3).toFixed(1)}" cy="${(yy+3).toFixed(1)}" rx="3.6" ry="6" fill="${i%2?'#9b7bc4':'#b59ad6'}" transform="rotate(20 ${(xx+3).toFixed(1)} ${(yy+3).toFixed(1)})"/>`);}};
+for(let i=0;i<26;i++)stalk(Math.round(70+rq()*300),292,70+rq()*70);
+for(let i=0;i<22;i++)stalk(Math.round(820+rq()*330),290,60+rq()*70);
+document.getElementById("lavender").innerHTML=L.join("");}
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const bl=[[700,148],[760,120],[830,100],[880,92],[930,70],[985,52],[1040,46],[1100,38],[860,64],[800,58],[910,16],[960,30],[1150,34],[730,138]];
+$("blooms").innerHTML=bl.map(([x,y])=>`<use href="#fl" transform="translate(${x+r()*14-7} ${y+r()*14-7}) scale(${(0.9+r()*0.9).toFixed(2)}) rotate(${Math.round(r()*70)})"/>`).join("");
+$("petals").innerHTML=Array.from({length:9},(_,i)=>`<ellipse class="petal" style="animation-delay:-${(r()*9).toFixed(1)}s;animation-duration:${(7+r()*5).toFixed(1)}s" cx="${Math.round(680+r()*480)}" cy="${Math.round(60+r()*60)}" rx="5" ry="3.2" fill="#f3c6cc"/>`).join("");
+$("rip").innerHTML=Array.from({length:7},(_,i)=>{const y=318+i*15,x=Math.round(r()*900);return `<path d="M${x} ${y} h${Math.round(80+r()*200)}"/>`}).join("")+`<path d="M420 330 C520 344 680 344 780 330"/><path d="M380 350 C500 366 700 366 820 350"/>`;
+$("leaves").innerHTML=[[18,40],[34,90],[48,140],[70,190]].map(([x,y],i)=>`<ellipse cx="${x+14}" cy="${y}" rx="18" ry="7" transform="rotate(${i%2?-30:30} ${x+14} ${y})"/>`).join("");
+}
+</script>
+</body>
+</html>
